@@ -1,0 +1,2136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Cultura Jama Coaque - Patrimonio Ancestral del Ecuador</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #8B4513;
+            --secondary: #D2691E;
+            --accent: #A0522D;
+            --light: #F5F5DC;
+            --dark: #2F1B14;
+            --success: #28a745;
+            --danger: #dc3545;
+            --warning: #ffc107;
+            --info: #17a2b8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background: linear-gradient(135deg, #f8f4e9 0%, #e8e0d2 100%);
+            color: var(--dark);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 3rem 1rem;
+            text-align: center;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 2rem;
+        }
+
+        header::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('https://upload.wikimedia.org/wikipedia/commons/thumb/a/aa/Jama-Coaque_statue_of_an_elite_personage.jpg/250px-Jama-Coaque_statue_of_an_elite_personage.jpg') center/cover no-repeat;
+            opacity: 0.15;
+        }
+
+        header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.8rem;
+            margin-bottom: 1rem;
+            position: relative;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.4);
+            letter-spacing: 1px;
+        }
+
+        header p {
+            font-size: 1.4rem;
+            max-width: 900px;
+            margin: 0 auto;
+            opacity: 0.95;
+            position: relative;
+            font-weight: 300;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        section {
+            margin-bottom: 4rem;
+            background: white;
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        section:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.18);
+        }
+
+        h2 {
+            font-family: 'Playfair Display', serif;
+            color: var(--primary);
+            margin-bottom: 2rem;
+            font-size: 2.8rem;
+            border-bottom: 3px solid var(--accent);
+            padding-bottom: 0.8rem;
+            position: relative;
+            text-align: center;
+        }
+
+        h2::after {
+            content: "";
+            position: absolute;
+            bottom: -3px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background: var(--secondary);
+        }
+
+        h3 {
+            font-family: 'Playfair Display', serif;
+            color: var(--secondary);
+            margin: 1.8rem 0 1.2rem 0;
+            font-size: 2rem;
+            text-align: center;
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2.5rem;
+            align-items: start;
+        }
+
+        @media (max-width: 992px) {
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            header h1 {
+                font-size: 2.8rem;
+            }
+            
+            header p {
+                font-size: 1.2rem;
+            }
+        }
+
+        .text-content p {
+            margin-bottom: 1.4rem;
+            font-size: 1.15rem;
+            text-align: justify;
+            line-height: 1.8;
+        }
+
+        .highlight {
+            background: linear-gradient(120deg, rgba(210, 105, 30, 0.25), transparent);
+            padding: 0.3rem 0.5rem;
+            border-radius: 6px;
+            font-weight: 700;
+            color: var(--primary);
+            position: relative;
+        }
+
+        .highlight::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--secondary);
+            opacity: 0.7;
+        }
+
+        .image-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.8rem;
+            margin-top: 2.5rem;
+        }
+
+        .gallery-item {
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            height: 280px;
+            position: relative;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 12px 25px rgba(0,0,0,0.25);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.05);
+        }
+
+        .references {
+            background: linear-gradient(135deg, rgba(139, 69, 19, 0.08), rgba(210, 105, 30, 0.05));
+            padding: 2.5rem;
+            border-radius: 16px;
+            margin-top: 2.5rem;
+            border-left: 4px solid var(--secondary);
+        }
+
+        .references h3 {
+            margin-top: 0;
+            text-align: left;
+        }
+
+        .reference-links {
+            display: grid;
+            gap: 1.2rem;
+            margin-top: 1.5rem;
+        }
+
+        .reference-link {
+            display: flex;
+            align-items: center;
+            padding: 1.2rem;
+            background: white;
+            border-radius: 12px;
+            text-decoration: none;
+            color: var(--dark);
+            transition: all 0.3s ease;
+            border: 2px solid #f0e6d2;
+            font-weight: 500;
+        }
+
+        .reference-link:hover {
+            background: var(--light);
+            transform: translateX(8px);
+            color: var(--primary);
+            border-color: var(--secondary);
+            box-shadow: 0 4px 12px rgba(139, 69, 19, 0.15);
+        }
+
+        .reference-link::before {
+            content: "??";
+            margin-right: 15px;
+            font-size: 1.4rem;
+            transition: transform 0.3s ease;
+        }
+
+        .reference-link:hover::before {
+            transform: rotate(15deg);
+        }
+
+        /* Quiz Styles */
+        .quiz-container {
+            position: relative;
+            background: linear-gradient(135deg, #fffaf0, #fdf6e3);
+            padding: 2.5rem;
+            border-radius: 20px;
+            border: 2px solid var(--accent);
+        }
+
+        .quiz-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1.2rem;
+            border-bottom: 3px solid var(--secondary);
+        }
+
+        .question-counter {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .score-display {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+            padding: 0.6rem 1.4rem;
+            border-radius: 25px;
+            font-weight: 700;
+            font-size: 1.2rem;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+
+        .question-display {
+            margin-bottom: 2.2rem;
+            padding: 1.8rem;
+            background: white;
+            border-radius: 16px;
+            font-size: 1.3rem;
+            line-height: 1.7;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            border-left: 4px solid var(--secondary);
+        }
+
+        .options-container {
+            display: grid;
+            gap: 1.2rem;
+            margin-bottom: 2.2rem;
+        }
+
+        .option-btn {
+            padding: 1.4rem;
+            background: white;
+            border: 3px solid #e0d3c5;
+            border-radius: 16px;
+            cursor: pointer;
+            font-size: 1.15rem;
+            text-align: left;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            font-weight: 600;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .option-btn::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(210, 105, 30, 0.1), transparent);
+            transition: left 0.5s;
+        }
+
+        .option-btn:hover::before {
+            left: 100%;
+        }
+
+        .option-btn:hover {
+            background: #fdf6e3;
+            border-color: var(--secondary);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(0,0,0,0.12);
+        }
+
+        .option-btn.selected {
+            background: linear-gradient(135deg, var(--secondary), var(--accent));
+            color: white;
+            border-color: var(--secondary);
+            box-shadow: 0 6px 20px rgba(210, 105, 30, 0.4);
+        }
+
+        .option-btn.correct {
+            background: linear-gradient(135deg, var(--success), #218838);
+            color: white;
+            border-color: var(--success);
+            box-shadow: 0 6px 20px rgba(40, 167, 69, 0.4);
+        }
+
+        .option-btn.incorrect {
+            background: linear-gradient(135deg, var(--danger), #c82333);
+            color: white;
+            border-color: var(--danger);
+            box-shadow: 0 6px 20px rgba(220, 53, 69, 0.4);
+        }
+
+        .navigation-buttons {
+            display: flex;
+            justify-content: space-between;
+            gap: 1.2rem;
+            margin-top: 1rem;
+        }
+
+        .nav-btn {
+            padding: 14px 28px;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .prev-btn {
+            background: linear-gradient(135deg, var(--dark), #4a3a2a);
+            color: white;
+        }
+
+        .prev-btn:hover {
+            background: linear-gradient(135deg, #1a0f0a, #3a2a1a);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(0,0,0,0.3);
+        }
+
+        .next-btn {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+        }
+
+        .next-btn:hover {
+            background: linear-gradient(135deg, var(--accent), #8b4513);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(139, 69, 19, 0.4);
+        }
+
+        .finish-btn {
+            background: linear-gradient(135deg, var(--success), #218838);
+            color: white;
+        }
+
+        .finish-btn:hover {
+            background: linear-gradient(135deg, #218838, var(--success));
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(40, 167, 69, 0.4);
+        }
+
+        .result-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.9);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .result-content {
+            background: linear-gradient(135deg, white, #f8f4e9);
+            padding: 3.5rem;
+            border-radius: 25px;
+            text-align: center;
+            max-width: 650px;
+            width: 90%;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .result-content::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 6px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary), var(--accent));
+        }
+
+        .result-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8rem;
+            margin-bottom: 1.8rem;
+            color: var(--primary);
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .result-score {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin: 1.5rem 0;
+            background: linear-gradient(135deg, var(--secondary), var(--primary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .result-message {
+            font-size: 1.4rem;
+            margin: 2rem 0;
+            line-height: 1.7;
+            color: var(--dark);
+            font-weight: 500;
+        }
+
+        .close-result {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+            border: none;
+            padding: 14px 35px;
+            border-radius: 12px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            margin-top: 2rem;
+            font-weight: 700;
+            transition: all 0.3s ease;
+        }
+
+        .close-result:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(139, 69, 19, 0.5);
+        }
+
+        .timeline {
+            position: relative;
+            margin: 3.5rem 0;
+            padding: 2rem 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 6px;
+            background: linear-gradient(to bottom, var(--primary), var(--secondary));
+            transform: translateX(-50%);
+            border-radius: 3px;
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 3.5rem;
+            width: 100%;
+        }
+
+        .timeline-item:nth-child(odd) {
+            padding-right: calc(50% + 3rem);
+            text-align: right;
+        }
+
+        .timeline-item:nth-child(even) {
+            padding-left: calc(50% + 3rem);
+        }
+
+        .timeline-content {
+            background: white;
+            padding: 2rem;
+            border-radius: 16px;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+            position: relative;
+            border: 2px solid #f0e6d2;
+        }
+
+        .timeline-content::before {
+            content: '';
+            position: absolute;
+            width: 24px;
+            height: 24px;
+            background: var(--primary);
+            border-radius: 50%;
+            top: 25px;
+            border: 4px solid white;
+            box-shadow: 0 0 0 4px var(--secondary);
+        }
+
+        .timeline-item:nth-child(odd) .timeline-content::before {
+            right: -62px;
+        }
+
+        .timeline-item:nth-child(even) .timeline-content::before {
+            left: -62px;
+        }
+
+        .timeline-date {
+            font-weight: 800;
+            color: var(--secondary);
+            margin-bottom: 0.8rem;
+            font-size: 1.3rem;
+            font-family: 'Playfair Display', serif;
+        }
+
+        footer {
+            text-align: center;
+            padding: 3.5rem 1.5rem;
+            background: linear-gradient(135deg, var(--dark), #1a0f0a);
+            color: white;
+            margin-top: 4rem;
+        }
+
+        footer p {
+            margin-bottom: 1.2rem;
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2.5rem;
+            flex-wrap: wrap;
+            margin-top: 1.5rem;
+        }
+
+        .footer-link {
+            color: var(--light);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            padding: 8px 16px;
+            border-radius: 8px;
+        }
+
+        .footer-link:hover {
+            color: var(--secondary);
+            background: rgba(210, 105, 30, 0.2);
+            transform: translateY(-2px);
+        }
+
+        /* Animations */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .floating {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        /* Games Section */
+        .games-section {
+            background: linear-gradient(135deg, #e8f4f8, #d1e8ef);
+            border: 2px solid var(--info);
+        }
+
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .game-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 16px;
+            text-align: center;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            border: 2px solid #c2e9fb;
+        }
+
+        .game-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 25px rgba(23, 162, 184, 0.3);
+            border-color: var(--info);
+        }
+
+        .game-icon {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            color: var(--info);
+        }
+
+        .game-title {
+            font-family: 'Playfair Display', serif;
+            color: var(--primary);
+            margin-bottom: 1rem;
+            font-size: 1.8rem;
+        }
+
+        .game-description {
+            margin-bottom: 1.5rem;
+            color: var(--dark);
+        }
+
+        .play-btn {
+            background: linear-gradient(135deg, var(--info), #138496);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .play-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 15px rgba(23, 162, 184, 0.4);
+        }
+
+        /* Game Modals */
+        .game-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.9);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .game-content {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 20px;
+            max-width: 800px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        .close-game {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: var(--danger);
+            color: white;
+            border: none;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        /* Memory Game */
+        .memory-game {
+            text-align: center;
+        }
+
+        .memory-board {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin: 20px 0;
+            max-width: 500px;
+            margin: 20px auto;
+        }
+
+        .memory-card {
+            width: 100%;
+            aspect-ratio: 1;
+            background: var(--primary);
+            border-radius: 8px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            transition: transform 0.3s ease;
+        }
+
+        .memory-card.flipped {
+            transform: rotateY(180deg);
+            background: white;
+        }
+
+        .memory-card.matched {
+            background: var(--success);
+            cursor: default;
+        }
+
+        /* Puzzle Game */
+        .puzzle-game {
+            text-align: center;
+        }
+
+        .puzzle-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 5px;
+            margin: 20px auto;
+            max-width: 400px;
+            border: 2px solid var(--secondary);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .puzzle-piece {
+            aspect-ratio: 1;
+            background: var(--light);
+            border: 1px solid #ddd;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.2s ease;
+        }
+
+        .puzzle-piece:hover {
+            background: var(--light);
+        }
+
+        .puzzle-piece.empty {
+            background: var(--danger);
+        }
+
+        /* Word Search */
+        .word-search-game {
+            text-align: center;
+        }
+
+        .word-search-grid {
+            display: inline-grid;
+            gap: 2px;
+            margin: 20px auto;
+            background: var(--light);
+            padding: 10px;
+            border-radius: 10px;
+        }
+
+        .word-search-cell {
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: white;
+            border: 1px solid #ddd;
+            cursor: pointer;
+            font-weight: bold;
+            user-select: none;
+        }
+
+        .word-search-cell.selected {
+            background: var(--secondary);
+            color: white;
+        }
+
+        .words-to-find {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            margin: 20px 0;
+        }
+
+        .word-item {
+            padding: 5px 10px;
+            background: var(--light);
+            border-radius: 15px;
+            font-weight: bold;
+        }
+
+        .word-item.found {
+            background: var(--success);
+            color: white;
+        }
+
+        /* Catch Game */
+        .catch-game-content {
+            text-align: center;
+        }
+
+        .catch-game-area {
+            width: 100%;
+            height: 400px;
+            background: #34495e;
+            border-radius: 12px;
+            position: relative;
+            overflow: hidden;
+            margin: 1.5rem 0;
+            border: 2px solid #3498db;
+            cursor: none;
+        }
+
+        .catch-player {
+            width: 60px;
+            height: 60px;
+            background: #e74c3c;
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            pointer-events: none;
+        }
+
+        .catch-artifact {
+            width: 40px;
+            height: 40px;
+            background: #f1c40f;
+            position: absolute;
+            top: -40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+
+        .catch-counter {
+            font-size: 1.2rem;
+            margin: 1rem 0;
+        }
+
+        /* Running Game */
+        .running-game-content {
+            text-align: center;
+        }
+
+        .race-track {
+            width: 100%;
+            height: 200px;
+            background: #2ecc71;
+            border-radius: 12px;
+            position: relative;
+            overflow: hidden;
+            margin: 1.5rem 0;
+            border: 2px solid #27ae60;
+        }
+
+        .runner {
+            width: 50px;
+            height: 50px;
+            background: #e67e22;
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+
+        .finish-line {
+            position: absolute;
+            right: 20px;
+            top: 0;
+            bottom: 0;
+            width: 10px;
+            background: #c0392b;
+        }
+
+        .obstacle {
+            width: 30px;
+            height: 30px;
+            background: #8e44ad;
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            border-radius: 4px;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 20px;
+            background: #ecf0f1;
+            border-radius: 10px;
+            margin: 1rem 0;
+            overflow: hidden;
+        }
+
+        .progress {
+            height: 100%;
+            background: #27ae60;
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        .question-modal {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            z-index: 3000;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .question-options {
+            display: grid;
+            gap: 10px;
+            margin: 20px 0;
+        }
+
+        .question-option {
+            padding: 10px;
+            background: var(--light);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.2s ease;
+        }
+
+        .question-option:hover {
+            background: var(--secondary);
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Cultura Jama Coaque</h1>
+        <p>Patrimonio ancestral de la costa norte del Ecuador • 500 a.C. - 1532 d.C.</p>
+    </header>
+
+    <div class="container">
+        <!-- Origins Section -->
+        <section id="origins">
+            <h2>Orígenes y Desarrollo Histórico</h2>
+            <div class="content-grid">
+                <div class="text-content">
+                    <p>La cultura <span class="highlight">Jama Coaque</span> representa uno de los desarrollos culturales más fascinantes de la costa norte del Ecuador. Su nombre proviene de dos localidades arqueológicas clave: <strong>Jama</strong>, ubicada en la provincia de Esmeraldas, y <strong>Coaque</strong>, situada en el norte de Manabí. Estos sitios dieron origen al nombre con el que se identifica esta compleja sociedad precolombina.</p>
+                    
+                    <p>Los orígenes de Jama Coaque se remontan aproximadamente al <strong>500 a.C.</strong>, durante el período Formativo Tardío, y su apogeo se extendió hasta la llegada de los españoles en el <strong>siglo XVI</strong>. Esta cultura floreció en un entorno geográfico privilegiado, donde la selva tropical del Chocó biogeográfico se encuentra con el océano Pacífico, proporcionando una diversidad de recursos naturales sin igual.</p>
+                    
+                    <p>La región habitada por los Jama Coaque abarcaba desde el río Santiago en el norte hasta el río Chone en el sur, cubriendo lo que hoy corresponde principalmente a las provincias de <strong>Esmeraldas</strong> y el norte de <strong>Manabí</strong>. Este territorio estratégico les permitió establecer redes de intercambio comercial tanto con grupos del interior como con otras culturas costeras.</p>
+                    
+                    <p>La investigación arqueológica moderna, liderada inicialmente por el destacado arqueólogo ecuatoriano <strong>Emilio Estrada</strong> en la década de 1950, ha revelado la complejidad de esta sociedad. Los estudios posteriores han demostrado que Jama Coaque no fue una cultura aislada, sino parte de un sistema regional de interacciones culturales que incluía influencias de Mesoamérica y otras sociedades andinas.</p>
+                </div>
+                <div class="image-gallery">
+                    <div class="gallery-item floating">
+                        <img src="https://media.gettyimages.com/id/601072012/es/foto/the-ancient-jama-coaque-culture-northern-coast-of-ecuador-500-bc-500-ad-chone-type-male-figure.jpg?s=612x612&w=gi&k=20&c=9_3clPly9B4CEDWIF7v9PytkTfVSyup3HVz0jMnfh9U=" alt="Figura masculina Chone" onerror="this.src='https://placehold.co/280x280/D2691E/FFFFFF?text=Figura+Jama+Coaque'">
+                    </div>
+                    <div class="gallery-item floating">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/Jama-Coaque_snuff_tray.jpg/330px-Jama-Coaque_snuff_tray.jpg" alt="Bandeja para rapé" onerror="this.src='https://placehold.co/280x280/D2691E/FFFFFF?text=Bandeja+Ceremonial'">
+                    </div>
+                    <div class="gallery-item floating">
+                        <img src="https://media.gettyimages.com/id/601100934/es/foto/the-ancient-jama-coaque-culture-northern-coast-of-ecuador-500-bc-500-ad-ceramic-figure-made-in.jpg?s=612x612&w=gi&k=20&c=VLQkMv0b9PzeC3MFC9Xeg6ILZxnvYJ-JBM-Z-9UoDUs=" alt="Figura cerámica ceremonial" onerror="this.src='https://placehold.co/280x280/D2691E/FFFFFF?text=Figura+Ceremonial'">
+                    </div>
+                    <div class="gallery-item floating">
+                        <img src="https://i.pinimg.com/736x/21/4a/35/214a35e6f0ae0d5d25a72003e00b5c42.jpg" alt="Colección de artefactos" onerror="this.src='https://placehold.co/280x280/D2691E/FFFFFF?text=Colecci%C3%B3n+Artefactos'">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Artisanal Figures Section -->
+        <section id="art">
+            <h2>Figuras Artesanales y Expresión Artística</h2>
+            <div class="content-grid">
+                <div class="text-content">
+                    <p>El legado artístico de la cultura Jama Coaque es considerado uno de los más impresionantes del arte precolombino americano. Sus <span class="highlight">figuras cerámicas</span> representan un nivel de sofisticación técnica y expresión artística que rivaliza con las tradiciones escultóricas de cualquier otra civilización antigua del continente.</p>
+                    
+                    <p>Las esculturas Jama Coaque se caracterizan por su <strong>realismo detallado</strong> y su capacidad para capturar emociones humanas, estados ceremoniales y jerarquías sociales. Las figuras representan personajes con elaborados <strong>tocados emplumados</strong>, <strong>adornos corporales</strong> de concha y piedra, <strong>vestimentas ceremoniales</strong> y posturas rituales que sugieren actividades chamánicas o religiosas.</p>
+                    
+                    <p>Una característica distintiva es la representación de la <strong>deformación craneal intencional</strong>, práctica cultural que consistía en aplanar el frente del cráneo mediante tablillas durante la infancia. Esta modificación corporal era un marcador de estatus social y pertenencia a la élite, y aparece consistentemente en las representaciones de personajes importantes.</p>
+                    
+                    <p>Además del uso de <strong>labretes</strong> (adornos labiales perforados), las figuras muestran evidencia de <strong>tatuajes faciales</strong>, <strong>pintura corporal</strong> y otros tipos de modificaciones estéticas que formaban parte de su identidad cultural. La policromía utilizada en estas piezas, aunque gran parte se ha perdido con el tiempo, originalmente incluía colores vivos obtenidos de pigmentos minerales y vegetales.</p>
+                    
+                    <p>Estas obras no eran meramente decorativas, sino que cumplían funciones rituales, funerarias y posiblemente narrativas, sirviendo como vehículos para transmitir conocimientos, creencias y valores culturales a través de generaciones.</p>
+                </div>
+                <div class="image-gallery">
+                    <div class="gallery-item floating">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQAkZqEuq7NTaaJKFyCNHd13N3g_XWTeLAELg&s" alt="Figura con tocado ceremonial" onerror="this.src='https://placehold.co/280x280/D2691E/FFFFFF?text=Tocado+Ceremonial'">
+                    </div>
+                    <div class="gallery-item floating">
+                        <img src="https://s1.img.bidsquare.com/item/xl/1192/11924418.jpeg" alt="Figura femenina detallada" onerror="this.src='https://placehold.co/280x280/D2691E/FFFFFF?text=Figura+Femenina'">
+                    </div>
+                    <div class="gallery-item floating">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/aa/Jama-Coaque_statue_of_an_elite_personage.jpg/250px-Jama-Coaque_statue_of_an_elite_personage.jpg" alt="Personaje de élite con adornos" onerror="this.src='https://placehold.co/280x280/D2691E/FFFFFF?text=Personaje+%C3%89lite'">
+                    </div>
+                    <div class="gallery-item floating">
+                        <img src="https://www.lifeder.com/wp-content/uploads/2018/11/cultura-Jama-Coaque.jpg" alt="Representación artística completa" onerror="this.src='https://placehold.co/280x280/D2691E/FFFFFF?text=Representaci%C3%B3n+Art%C3%ADstica'">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Historical Timeline -->
+        <section id="timeline">
+            <h2>Línea de Tiempo Histórica</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-date">500 a.C.</div>
+                        <p>Inicios de la cultura Jama Coaque durante el período Formativo Tardío. Desarrollo de asentamientos permanentes y técnicas cerámicas iniciales.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-date">200 a.C. - 500 d.C.</div>
+                        <p>Período de Desarrollo Regional. Auge de la producción cerámica figurativa y establecimiento de redes de intercambio regionales.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-date">500 - 1000 d.C.</div>
+                        <p>Período de Integración. Máximo florecimiento artístico y cultural. Consolidación de prácticas ceremoniales complejas y jerarquías sociales definidas.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-date">1000 - 1532 d.C.</div>
+                        <p>Período de Contacto. Continuidad cultural hasta la llegada de los españoles. Posible influencia de culturas vecinas como los Manteño-Huancavilca.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-date">1950s</div>
+                        <p>Investigaciones arqueológicas sistemáticas iniciadas por Emilio Estrada, estableciendo las bases del conocimiento moderno sobre Jama Coaque.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- References Section -->
+        <section id="references">
+            <h2>Fuentes y Referencias</h2>
+            <div class="references">
+                <p>Para profundizar en el estudio de la cultura Jama Coaque, consulte las siguientes fuentes académicas y recursos especializados:</p>
+                <div class="reference-links">
+                    <a href="https://www.culturaypatrimonio.gob.ec/jama-coaque-350-a-c-1532-d-c/" target="_blank" class="reference-link">Ministerio de Cultura y Patrimonio del Ecuador - Información oficial</a>
+                    <a href="https://es.scribd.com/doc/81385168/CULTURA-JAMA-COAQUE" target="_blank" class="reference-link">Documento académico completo sobre la cultura Jama Coaque</a>
+                    <a href="https://www.studocu.com/ec/document/universidad-de-guayaquil/historia-del-arte/cultura-ancestral-de-jama/36723932" target="_blank" class="reference-link">Estudio universitario sobre la cultura ancestral de Jama</a>
+                    <a href="https://www.lifeder.com/cultura-jama-coaque/" target="_blank" class="reference-link">Análisis detallado de Lifeder sobre características culturales</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interactive Games Section -->
+        <section id="games" class="games-section">
+            <h2>Juegos Educativos Interactivos</h2>
+            <div class="games-grid">
+                <div class="game-card">
+                    <div class="game-icon">??</div>
+                    <h3 class="game-title">Atrapa el Artefacto</h3>
+                    <p class="game-description">Ayuda a recolectar figuras cerámicas auténticas mientras evitas las réplicas modernas. ¡Pon a prueba tu ojo experto!</p>
+                    <button class="play-btn" onclick="showCatchGame()">Jugar Ahora</button>
+                </div>
+                <div class="game-card">
+                    <div class="game-icon">??</div>
+                    <h3 class="game-title">Carrera Ancestral</h3>
+                    <p class="game-description">Corre a través de la historia de Jama Coaque respondiendo preguntas para avanzar y descubrir secretos culturales.</p>
+                    <button class="play-btn" onclick="showRunningGame()">Jugar Ahora</button>
+                </div>
+                <div class="game-card">
+                    <div class="game-icon">??</div>
+                    <h3 class="game-title">Rompecabezas Cultural</h3>
+                    <p class="game-description">Arma rompecabezas de las famosas figuras cerámicas y aprende sobre sus significados simbólicos.</p>
+                    <button class="play-btn" onclick="showPuzzleGame()">Jugar Ahora</button>
+                </div>
+                <div class="game-card">
+                    <div class="game-icon">??</div>
+                    <h3 class="game-title">Memoria Ancestral</h3>
+                    <p class="game-description">Encuentra las parejas de términos relacionados con la cultura Jama Coaque en este desafiante juego de memoria.</p>
+                    <button class="play-btn" onclick="showMemoryGame()">Jugar Ahora</button>
+                </div>
+                <div class="game-card">
+                    <div class="game-icon">??</div>
+                    <h3 class="game-title">Sopa de Letras</h3>
+                    <p class="game-description">Encuentra palabras clave relacionadas con la cultura Jama Coaque en esta sopa de letras educativa.</p>
+                    <button class="play-btn" onclick="showWordSearchGame()">Jugar Ahora</button>
+                </div>
+                <div class="game-card">
+                    <div class="game-icon">??</div>
+                    <h3 class="game-title">Trivia Completa</h3>
+                    <p class="game-description">Demuestra todo tu conocimiento sobre la cultura Jama Coaque con esta trivia de 15 preguntas desafiantes.</p>
+                    <button class="play-btn" onclick="scrollToQuiz()">Jugar Ahora</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interactive Quiz Section -->
+        <section id="quiz">
+            <h2>Trivia Interactiva: ¿Cuánto sabes sobre Jama Coaque?</h2>
+            <div class="quiz-container">
+                <div class="quiz-header">
+                    <div class="question-counter">Pregunta <span id="current-question">1</span> de <span id="total-questions">15</span></div>
+                    <div class="score-display">Puntuación: <span id="score">0</span>/15</div>
+                </div>
+                
+                <div class="question-display" id="question-text">
+                    <!-- Question will be loaded here -->
+                </div>
+                
+                <div class="options-container" id="options-container">
+                    <!-- Options will be loaded here -->
+                </div>
+                
+                <div class="navigation-buttons">
+                    <button class="nav-btn prev-btn" id="prev-btn" onclick="prevQuestion()">? Anterior</button>
+                    <button class="nav-btn next-btn" id="next-btn" onclick="nextQuestion()">Siguiente ?</button>
+                    <button class="nav-btn finish-btn" id="finish-btn" onclick="showResults()" style="display: none;">Finalizar Quiz</button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Game Modals -->
+    <!-- Catch Game Modal -->
+    <div id="catch-game-modal" class="game-modal">
+        <div class="game-content">
+            <button class="close-game" onclick="hideCatchGame()">×</button>
+            <div class="catch-game-content">
+                <h3>Atrapa el Artefacto Auténtico</h3>
+                <p>Mueve el mouse para atrapar las figuras cerámicas reales (??) y evita las réplicas (?)</p>
+                <div class="catch-counter">Puntuación: <span id="catch-score">0</span> | Vidas: <span id="catch-lives">3</span></div>
+                <div class="catch-game-area" id="catch-game-area">
+                    <div class="catch-player" id="catch-player">???</div>
+                </div>
+                <button class="play-btn" onclick="startCatchGame()">Iniciar Juego</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Running Game Modal -->
+    <div id="running-game-modal" class="game-modal">
+        <div class="game-content">
+            <button class="close-game" onclick="hideRunningGame()">×</button>
+            <div class="running-game-content">
+                <h3>Carrera Ancestral</h3>
+                <p>Responde preguntas correctamente para avanzar en la carrera y llegar a la meta</p>
+                <div class="catch-counter">Preguntas Correctas: <span id="run-score">0</span>/5</div>
+                <div class="progress-bar">
+                    <div class="progress" id="run-progress"></div>
+                </div>
+                <div class="race-track">
+                    <div class="runner" id="runner">??</div>
+                    <div class="finish-line"></div>
+                </div>
+                <button class="play-btn" onclick="startRunningGame()">Iniciar Carrera</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Puzzle Game Modal -->
+    <div id="puzzle-game-modal" class="game-modal">
+        <div class="game-content">
+            <button class="close-game" onclick="hidePuzzleGame()">×</button>
+            <div class="puzzle-game">
+                <h3>Rompecabezas Cultural</h3>
+                <p>Ordena las piezas para formar la figura completa de una escultura Jama Coaque</p>
+                <div class="puzzle-container" id="puzzle-container">
+                    <!-- Puzzle pieces will be generated by JS -->
+                </div>
+                <button class="play-btn" onclick="initPuzzle()">Mezclar Piezas</button>
+                <div id="puzzle-message" style="margin-top: 15px; font-weight: bold;"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Memory Game Modal -->
+    <div id="memory-game-modal" class="game-modal">
+        <div class="game-content">
+            <button class="close-game" onclick="hideMemoryGame()">×</button>
+            <div class="memory-game">
+                <h3>Memoria Ancestral</h3>
+                <p>Encuentra todas las parejas relacionadas con la cultura Jama Coaque</p>
+                <div class="catch-counter">Parejas encontradas: <span id="memory-score">0</span>/8</div>
+                <div class="memory-board" id="memory-board">
+                    <!-- Memory cards will be generated by JS -->
+                </div>
+                <button class="play-btn" onclick="initMemoryGame()">Reiniciar Juego</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Word Search Game Modal -->
+    <div id="word-search-modal" class="game-modal">
+        <div class="game-content">
+            <button class="close-game" onclick="hideWordSearchGame()">×</button>
+            <div class="word-search-game">
+                <h3>Sopa de Letras</h3>
+                <p>Encuentra las palabras relacionadas con la cultura Jama Coaque</p>
+                <div class="words-to-find" id="words-to-find">
+                    <!-- Words will be generated by JS -->
+                </div>
+                <div class="word-search-grid" id="word-search-grid">
+                    <!-- Grid will be generated by JS -->
+                </div>
+                <button class="play-btn" onclick="initWordSearch()">Nueva Sopa</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Question Modal for Running Game -->
+    <div id="question-modal" class="question-modal" style="display: none;">
+        <h3 id="modal-question"></h3>
+        <div class="question-options" id="modal-options">
+            <!-- Options will be generated by JS -->
+        </div>
+    </div>
+
+    <!-- Results Modal -->
+    <div class="result-modal" id="result-modal">
+        <div class="result-content">
+            <h2 class="result-title">¡Has completado la trivia!</h2>
+            <div class="result-score" id="final-score">0/15</div>
+            <div class="result-message" id="result-message"></div>
+            <button class="close-result" onclick="closeResult()">Cerrar y Seguir Explorando</button>
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2026 Patrimonio Cultural del Ecuador | Cultura Jama Coaque</p>
+        <p>Preservando la memoria ancestral de nuestra costa norte</p>
+        <div class="footer-links">
+            <a href="#origins" class="footer-link">Orígenes</a>
+            <a href="#art" class="footer-link">Arte</a>
+            <a href="#timeline" class="footer-link">Línea de Tiempo</a>
+            <a href="#games" class="footer-link">Juegos</a>
+            <a href="#quiz" class="footer-link">Trivia</a>
+        </div>
+    </footer>
+
+    <script>
+        // Fix image loading issues with error handling
+        document.addEventListener('DOMContentLoaded', function() {
+            const images = document.querySelectorAll('img');
+            images.forEach(img => {
+                img.onerror = function() {
+                    this.src = `https://placehold.co/280x280/${getRandomColor()}/FFFFFF?text=Imagen+No+Disponible`;
+                };
+            });
+        });
+
+        function getRandomColor() {
+            const colors = ['D2691E', '8B4513', 'A0522D', 'CD853F'];
+            return colors[Math.floor(Math.random() * colors.length)];
+        }
+
+        // Catch the Artifact Game
+        let catchScore = 0;
+        let catchLives = 3;
+        let catchGameInterval;
+        let artifacts = [];
+        let isCatchGameRunning = false;
+
+        function showCatchGame() {
+            document.getElementById('catch-game-modal').style.display = 'flex';
+        }
+
+        function hideCatchGame() {
+            document.getElementById('catch-game-modal').style.display = 'none';
+            stopCatchGame();
+        }
+
+        function startCatchGame() {
+            resetCatchGame();
+            isCatchGameRunning = true;
+            catchGameInterval = setInterval(createArtifact, 1200);
+        }
+
+        function stopCatchGame() {
+            isCatchGameRunning = false;
+            clearInterval(catchGameInterval);
+            // Remove all artifacts
+            const gameArea = document.getElementById('catch-game-area');
+            const existingArtifacts = gameArea.querySelectorAll('.catch-artifact');
+            existingArtifacts.forEach(artifact => artifact.remove());
+        }
+
+        function resetCatchGame() {
+            catchScore = 0;
+            catchLives = 3;
+            document.getElementById('catch-score').textContent = catchScore;
+            document.getElementById('catch-lives').textContent = catchLives;
+            stopCatchGame();
+        }
+
+        function createArtifact() {
+            if (!isCatchGameRunning) return;
+            
+            const gameArea = document.getElementById('catch-game-area');
+            const artifact = document.createElement('div');
+            artifact.className = 'catch-artifact';
+            
+            // Randomly choose authentic (??) or fake (?)
+            const isAuthentic = Math.random() > 0.5;
+            artifact.textContent = isAuthentic ? '??' : '?';
+            artifact.dataset.authentic = isAuthentic;
+            
+            // Random horizontal position
+            const maxX = gameArea.offsetWidth - 40;
+            const randomX = Math.floor(Math.random() * maxX);
+            artifact.style.left = randomX + 'px';
+            
+            gameArea.appendChild(artifact);
+            artifacts.push(artifact);
+            
+            // Animate falling
+            let posY = -40;
+            const fallInterval = setInterval(() => {
+                if (!isCatchGameRunning) {
+                    clearInterval(fallInterval);
+                    return;
+                }
+                
+                posY += 4;
+                artifact.style.top = posY + 'px';
+                
+                // Check collision with player
+                const player = document.getElementById('catch-player');
+                const playerRect = player.getBoundingClientRect();
+                const artifactRect = artifact.getBoundingClientRect();
+                
+                if (isColliding(playerRect, artifactRect)) {
+                    if (isAuthentic) {
+                        catchScore++;
+                        document.getElementById('catch-score').textContent = catchScore;
+                    } else {
+                        catchLives--;
+                        document.getElementById('catch-lives').textContent = catchLives;
+                        if (catchLives <= 0) {
+                            alert(`¡Juego terminado! Puntuación final: ${catchScore}`);
+                            stopCatchGame();
+                        }
+                    }
+                    artifact.remove();
+                    clearInterval(fallInterval);
+                    return;
+                }
+                
+                // Remove if out of bounds
+                if (posY > gameArea.offsetHeight) {
+                    if (isAuthentic) {
+                        catchLives--;
+                        document.getElementById('catch-lives').textContent = catchLives;
+                        if (catchLives <= 0) {
+                            alert(`¡Juego terminado! Puntuación final: ${catchScore}`);
+                            stopCatchGame();
+                        }
+                    }
+                    artifact.remove();
+                    clearInterval(fallInterval);
+                }
+            }, 50);
+        }
+
+        function isColliding(rect1, rect2) {
+            return !(rect1.right < rect2.left || 
+                    rect1.left > rect2.right || 
+                    rect1.bottom < rect2.top || 
+                    rect1.top > rect2.bottom);
+        }
+
+        // Mouse movement for catch game
+        document.getElementById('catch-game-area').addEventListener('mousemove', function(e) {
+            const player = document.getElementById('catch-player');
+            const gameArea = this;
+            const rect = gameArea.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const playerWidth = player.offsetWidth;
+            
+            // Keep player within bounds
+            const boundedX = Math.max(playerWidth/2, Math.min(x, rect.width - playerWidth/2));
+            player.style.left = boundedX + 'px';
+        });
+
+        // Running Game
+        let runScore = 0;
+        let currentRunQuestion = 0;
+        const runQuestions = [
+            {
+                question: "¿En qué región se desarrolló Jama Coaque?",
+                options: ["Costa norte", "Sierra", "Oriente", "Galápagos"],
+                correct: 0
+            },
+            {
+                question: "¿Qué práctica realizaba la élite?",
+                options: ["Deformación craneal", "Tatuajes", "Pintura corporal", "Cirugía"],
+                correct: 0
+            },
+            {
+                question: "¿Qué tipo de arte es característico?",
+                options: ["Cerámica figurativa", "Pinturas", "Textiles", "Metalurgia"],
+                correct: 0
+            },
+            {
+                question: "¿Qué provincia es el corazón de Jama Coaque?",
+                options: ["Esmeraldas", "Manabí", "Guayas", "Pichincha"],
+                correct: 0
+            },
+            {
+                question: "¿Qué adornos labiales usaban?",
+                options: ["Labretes", "Piercings", "Collares", "Anillos"],
+                correct: 0
+            }
+        ];
+
+        function showRunningGame() {
+            document.getElementById('running-game-modal').style.display = 'flex';
+        }
+
+        function hideRunningGame() {
+            document.getElementById('running-game-modal').style.display = 'none';
+        }
+
+        function startRunningGame() {
+            runScore = 0;
+            currentRunQuestion = 0;
+            document.getElementById('run-score').textContent = runScore;
+            document.getElementById('run-progress').style.width = '0%';
+            askRunQuestion();
+        }
+
+        function askRunQuestion() {
+            if (currentRunQuestion >= runQuestions.length) {
+                alert('¡Felicidades! Has completado la carrera ancestral.');
+                return;
+            }
+            
+            const question = runQuestions[currentRunQuestion];
+            showQuestionModal(question, (selectedOption) => {
+                if (selectedOption === question.correct) {
+                    runScore++;
+                    document.getElementById('run-score').textContent = runScore;
+                    const progress = (runScore / runQuestions.length) * 100;
+                    document.getElementById('run-progress').style.width = progress + '%';
+                    
+                    // Move runner
+                    const runner = document.getElementById('runner');
+                    const newLeft = 20 + (progress * 0.75);
+                    runner.style.left = newLeft + '%';
+                    
+                    if (runScore === runQuestions.length) {
+                        setTimeout(() => {
+                            alert('¡Has llegado a la meta! Felicidades por completar la carrera ancestral.');
+                        }, 500);
+                    }
+                } else {
+                    alert('Respuesta incorrecta. Inténtalo de nuevo.');
+                    return;
+                }
+                
+                currentRunQuestion++;
+                if (currentRunQuestion < runQuestions.length) {
+                    askRunQuestion();
+                }
+            });
+        }
+
+        function showQuestionModal(question, callback) {
+            const modal = document.getElementById('question-modal');
+            const questionElement = document.getElementById('modal-question');
+            const optionsElement = document.getElementById('modal-options');
+            
+            questionElement.textContent = question.question;
+            optionsElement.innerHTML = '';
+            
+            question.options.forEach((option, index) => {
+                const optionDiv = document.createElement('div');
+                optionDiv.className = 'question-option';
+                optionDiv.textContent = option;
+                optionDiv.onclick = () => {
+                    modal.style.display = 'none';
+                    callback(index);
+                };
+                optionsElement.appendChild(optionDiv);
+            });
+            
+            modal.style.display = 'block';
+        }
+
+        // Puzzle Game
+        function showPuzzleGame() {
+            document.getElementById('puzzle-game-modal').style.display = 'flex';
+            initPuzzle();
+        }
+
+        function hidePuzzleGame() {
+            document.getElementById('puzzle-game-modal').style.display = 'none';
+        }
+
+        function initPuzzle() {
+            const container = document.getElementById('puzzle-container');
+            container.innerHTML = '';
+            document.getElementById('puzzle-message').textContent = '';
+            
+            // Create numbers 1-8 and empty space
+            const pieces = [1, 2, 3, 4, 5, 6, 7, 8, ''];
+            shuffleArray(pieces);
+            
+            pieces.forEach((piece, index) => {
+                const pieceDiv = document.createElement('div');
+                pieceDiv.className = 'puzzle-piece';
+                if (piece === '') {
+                    pieceDiv.classList.add('empty');
+                } else {
+                    pieceDiv.textContent = piece;
+                }
+                pieceDiv.dataset.index = index;
+                pieceDiv.onclick = () => movePuzzlePiece(index);
+                container.appendChild(pieceDiv);
+            });
+        }
+
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+        }
+
+        function movePuzzlePiece(clickedIndex) {
+            const pieces = document.querySelectorAll('.puzzle-piece');
+            const clickedPiece = pieces[clickedIndex];
+            const emptyPiece = document.querySelector('.puzzle-piece.empty');
+            
+            if (!emptyPiece || clickedPiece.classList.contains('empty')) return;
+            
+            const emptyIndex = parseInt(emptyPiece.dataset.index);
+            
+            // Check if adjacent (horizontally or vertically)
+            const rowClicked = Math.floor(clickedIndex / 3);
+            const colClicked = clickedIndex % 3;
+            const rowEmpty = Math.floor(emptyIndex / 3);
+            const colEmpty = emptyIndex % 3;
+            
+            const isAdjacent = (Math.abs(rowClicked - rowEmpty) === 1 && colClicked === colEmpty) ||
+                             (Math.abs(colClicked - colEmpty) === 1 && rowClicked === rowEmpty);
+            
+            if (isAdjacent) {
+                // Swap positions
+                const tempText = clickedPiece.textContent;
+                const tempClass = clickedPiece.classList.contains('empty');
+                
+                clickedPiece.textContent = emptyPiece.textContent;
+                clickedPiece.classList.toggle('empty', !tempClass);
+                
+                emptyPiece.textContent = tempText;
+                emptyPiece.classList.toggle('empty', tempClass);
+                
+                // Update data indices
+                const tempIndex = clickedPiece.dataset.index;
+                clickedPiece.dataset.index = emptyPiece.dataset.index;
+                emptyPiece.dataset.index = tempIndex;
+                
+                // Check win
+                checkPuzzleWin();
+            }
+        }
+
+        function checkPuzzleWin() {
+            const pieces = document.querySelectorAll('.puzzle-piece');
+            const values = Array.from(pieces).map(piece => 
+                piece.classList.contains('empty') ? '' : parseInt(piece.textContent)
+            );
+            
+            const winCondition = [1, 2, 3, 4, 5, 6, 7, 8, ''];
+            const isWin = values.every((val, i) => val === winCondition[i]);
+            
+            if (isWin) {
+                document.getElementById('puzzle-message').textContent = '¡Felicidades! Has completado el rompecabezas.';
+                document.getElementById('puzzle-message').style.color = 'green';
+            }
+        }
+
+        // Memory Game
+        function showMemoryGame() {
+            document.getElementById('memory-game-modal').style.display = 'flex';
+            initMemoryGame();
+        }
+
+        function hideMemoryGame() {
+            document.getElementById('memory-game-modal').style.display = 'none';
+        }
+
+        const memoryPairs = [
+            ['JAMA', 'COAQUE'],
+            ['CERÁMICA', 'FIGURATIVA'],
+            ['DEFORMACIÓN', 'CRANEAL'],
+            ['LABRETES', 'ADORNOS'],
+            ['ESMERALDAS', 'PROVINCIA'],
+            ['ÉLITE', 'SOCIAL'],
+            ['TOCADOS', 'EMPLUMADOS'],
+            ['RITUAL', 'CEREMONIAL']
+        ];
+
+        let flippedCards = [];
+        let matchedPairs = 0;
+        let canFlip = true;
+
+        function initMemoryGame() {
+            const board = document.getElementById('memory-board');
+            board.innerHTML = '';
+            flippedCards = [];
+            matchedPairs = 0;
+            canFlip = true;
+            document.getElementById('memory-score').textContent = '0';
+            
+            // Create card pairs
+            const cards = [];
+            memoryPairs.forEach(pair => {
+                cards.push(pair[0], pair[1]);
+            });
+            
+            // Shuffle cards
+            shuffleArray(cards);
+            
+            // Create card elements
+            cards.forEach((card, index) => {
+                const cardDiv = document.createElement('div');
+                cardDiv.className = 'memory-card';
+                cardDiv.dataset.value = card;
+                cardDiv.dataset.index = index;
+                cardDiv.textContent = '?';
+                cardDiv.onclick = () => flipCard(cardDiv);
+                board.appendChild(cardDiv);
+            });
+        }
+
+        function flipCard(card) {
+            if (!canFlip || card.classList.contains('flipped') || card.classList.contains('matched')) return;
+            
+            card.textContent = card.dataset.value;
+            card.classList.add('flipped');
+            flippedCards.push(card);
+            
+            if (flippedCards.length === 2) {
+                canFlip = false;
+                const [card1, card2] = flippedCards;
+                
+                // Check if they match
+                const isMatch = memoryPairs.some(pair => 
+                    (pair.includes(card1.dataset.value) && pair.includes(card2.dataset.value))
+                );
+                
+                if (isMatch) {
+                    card1.classList.add('matched');
+                    card2.classList.add('matched');
+                    matchedPairs++;
+                    document.getElementById('memory-score').textContent = matchedPairs;
+                    
+                    if (matchedPairs === memoryPairs.length) {
+                        setTimeout(() => {
+                            alert('¡Felicidades! Has encontrado todas las parejas.');
+                        }, 500);
+                    }
+                    
+                    flippedCards = [];
+                    canFlip = true;
+                } else {
+                    setTimeout(() => {
+                        card1.textContent = '?';
+                        card2.textContent = '?';
+                        card1.classList.remove('flipped');
+                        card2.classList.remove('flipped');
+                        flippedCards = [];
+                        canFlip = true;
+                    }, 1000);
+                }
+            }
+        }
+
+        // Word Search Game
+        function showWordSearchGame() {
+            document.getElementById('word-search-modal').style.display = 'flex';
+            initWordSearch();
+        }
+
+        function hideWordSearchGame() {
+            document.getElementById('word-search-modal').style.display = 'none';
+        }
+
+        const wordsToFind = ['JAMA', 'COAQUE', 'CERAMICA', 'FIGURAS', 'ELITE', 'LABRETES', 'ESMERALDAS', 'RITUAL'];
+
+        function initWordSearch() {
+            const gridSize = 12;
+            const grid = Array(gridSize).fill().map(() => Array(gridSize).fill(''));
+            const words = [...wordsToFind];
+            
+            // Place words in grid
+            words.forEach(word => {
+                placeWordInGrid(word, grid, gridSize);
+            });
+            
+            // Fill empty spaces with random letters
+            for (let i = 0; i < gridSize; i++) {
+                for (let j = 0; j < gridSize; j++) {
+                    if (grid[i][j] === '') {
+                        grid[i][j] = String.fromCharCode(65 + Math.floor(Math.random() * 26));
+                    }
+                }
+            }
+            
+            // Render grid
+            const gridElement = document.getElementById('word-search-grid');
+            gridElement.style.gridTemplateColumns = `repeat(${gridSize}, 1fr)`;
+            gridElement.innerHTML = '';
+            
+            for (let i = 0; i < gridSize; i++) {
+                for (let j = 0; j < gridSize; j++) {
+                    const cell = document.createElement('div');
+                    cell.className = 'word-search-cell';
+                    cell.textContent = grid[i][j];
+                    cell.dataset.row = i;
+                    cell.dataset.col = j;
+                    cell.dataset.letter = grid[i][j];
+                    cell.onclick = () => selectLetter(cell);
+                    gridElement.appendChild(cell);
+                }
+            }
+            
+            // Render words to find
+            const wordsElement = document.getElementById('words-to-find');
+            wordsElement.innerHTML = '';
+            words.forEach(word => {
+                const wordDiv = document.createElement('div');
+                wordDiv.className = 'word-item';
+                wordDiv.textContent = word;
+                wordDiv.dataset.word = word;
+                wordsElement.appendChild(wordDiv);
+            });
+            
+            // Reset selection state
+            window.selectedLetters = [];
+            window.currentWord = '';
+        }
+
+        function placeWordInGrid(word, grid, size) {
+            const directions = [
+                [0, 1],   // right
+                [1, 0],   // down
+                [1, 1],   // diagonal down-right
+                [1, -1]   // diagonal down-left
+            ];
+            
+            let placed = false;
+            let attempts = 0;
+            
+            while (!placed && attempts < 100) {
+                const dir = directions[Math.floor(Math.random() * directions.length)];
+                const startRow = Math.floor(Math.random() * size);
+                const startCol = Math.floor(Math.random() * size);
+                
+                // Check if word fits
+                let canPlace = true;
+                for (let i = 0; i < word.length; i++) {
+                    const row = startRow + i * dir[0];
+                    const col = startCol + i * dir[1];
+                    
+                    if (row < 0 || row >= size || col < 0 || col >= size) {
+                        canPlace = false;
+                        break;
+                    }
+                    
+                    if (grid[row][col] !== '' && grid[row][col] !== word[i]) {
+                        canPlace = false;
+                        break;
+                    }
+                }
+                
+                if (canPlace) {
+                    for (let i = 0; i < word.length; i++) {
+                        const row = startRow + i * dir[0];
+                        const col = startCol + i * dir[1];
+                        grid[row][col] = word[i];
+                    }
+                    placed = true;
+                }
+                
+                attempts++;
+            }
+        }
+
+        function selectLetter(cell) {
+            if (window.selectedLetters.length === 0) {
+                // Start new selection
+                window.selectedLetters = [cell];
+                window.currentWord = cell.dataset.letter;
+                cell.classList.add('selected');
+            } else {
+                const lastCell = window.selectedLetters[window.selectedLetters.length - 1];
+                const lastRow = parseInt(lastCell.dataset.row);
+                const lastCol = parseInt(lastCell.dataset.col);
+                const currentRow = parseInt(cell.dataset.row);
+                const currentCol = parseInt(cell.dataset.col);
+                
+                // Check if adjacent
+                const rowDiff = Math.abs(currentRow - lastRow);
+                const colDiff = Math.abs(currentCol - lastCol);
+                const isAdjacent = (rowDiff <= 1 && colDiff <= 1) && !(rowDiff === 0 && colDiff === 0);
+                
+                if (isAdjacent) {
+                    // Add to selection
+                    window.selectedLetters.push(cell);
+                    window.currentWord += cell.dataset.letter;
+                    cell.classList.add('selected');
+                    
+                    // Check if word is complete
+                    checkWordComplete();
+                } else {
+                    // Reset selection
+                    resetSelection();
+                    window.selectedLetters = [cell];
+                    window.currentWord = cell.dataset.letter;
+                    cell.classList.add('selected');
+                }
+            }
+        }
+
+        function checkWordComplete() {
+            const words = document.querySelectorAll('.word-item');
+            words.forEach(wordDiv => {
+                if (wordDiv.textContent === window.currentWord && !wordDiv.classList.contains('found')) {
+                    wordDiv.classList.add('found');
+                    // Keep selection highlighted
+                    window.selectedLetters = [];
+                    window.currentWord = '';
+                    
+                    // Check if all words found
+                    const foundWords = document.querySelectorAll('.word-item.found');
+                    if (foundWords.length === wordsToFind.length) {
+                        setTimeout(() => {
+                            alert('¡Felicidades! Has encontrado todas las palabras.');
+                        }, 500);
+                    }
+                }
+            });
+        }
+
+        function resetSelection() {
+            window.selectedLetters.forEach(cell => cell.classList.remove('selected'));
+            window.selectedLetters = [];
+            window.currentWord = '';
+        }
+
+        // Quiz functionality
+        const questions = [
+            {
+                question: "¿En qué región de Ecuador se desarrolló principalmente la cultura Jama Coaque?",
+                options: ["Sierra central", "Costa norte", "Oriente amazónico", "Galápagos"],
+                correct: 1
+            },
+            {
+                question: "¿Entre qué períodos aproximadamente existió la cultura Jama Coaque?",
+                options: ["1000 a.C. - 500 d.C.", "500 a.C. - 1532 d.C.", "200 d.C. - 1000 d.C.", "1500 a.C. - 500 a.C."],
+                correct: 1
+            },
+            {
+                question: "¿Qué tipo de arte es más característico de la cultura Jama Coaque?",
+                options: ["Pinturas rupestres", "Arte textil", "Cerámica figurativa", "Escultura en piedra"],
+                correct: 2
+            },
+            {
+                question: "¿Qué práctica cultural realizaban los miembros de la élite de Jama Coaque?",
+                options: ["Tatuajes corporales", "Deformación craneal intencional", "Pintura facial permanente", "Cirugías estéticas"],
+                correct: 1
+            },
+            {
+                question: "¿Qué tipo de adornos labiales utilizaban los habitantes de Jama Coaque?",
+                options: ["Piercings metálicos", "Labretes", "Collares colgantes", "Anillos nasales"],
+                correct: 1
+            },
+            {
+                question: "¿Qué recursos naturales aprovechaban principalmente los Jama Coaque?",
+                options: ["Minería de oro", "Mar y selva", "Agricultura de altura", "Comercio marítimo internacional"],
+                correct: 1
+            },
+            {
+                question: "¿Qué nos revelan las figuras cerámicas sobre su sociedad?",
+                options: ["Eran nómadas sin estructura social", "Tenían una vida ceremonial y social compleja", "Eran principalmente guerreros", "No tenían creencias religiosas"],
+                correct: 1
+            },
+            {
+                question: "¿Cómo era la organización social de la cultura Jama Coaque?",
+                options: ["Igualitaria sin jerarquías", "Jerárquica con élites", "Tribal sin líderes", "Democrática moderna"],
+                correct: 1
+            },
+            {
+                question: "¿Qué tipo de asentamientos construían los Jama Coaque?",
+                options: ["Grandes ciudades urbanas", "Asentamientos dispersos sin grandes centros", "Fortalezas militares", "Templos monumentales"],
+                correct: 1
+            },
+            {
+                question: "¿Qué materiales utilizaban principalmente para sus esculturas?",
+                options: ["Madera y hueso", "Cerámica policromada", "Metal precioso", "Piedra volcánica"],
+                correct: 1
+            },
+            {
+                question: "¿Qué representa la postura de muchas figuras cerámicas de Jama Coaque?",
+                options: ["Posiciones de combate", "Posturas rituales o ceremoniales", "Actividades cotidianas", "Descanso y relajación"],
+                correct: 1
+            },
+            {
+                question: "¿Qué provincia ecuatoriana actual corresponde al corazón del territorio Jama Coaque?",
+                options: ["Guayas", "Pichincha", "Esmeraldas", "Loja"],
+                correct: 2
+            },
+            {
+                question: "¿Qué característica física distintiva tenían los miembros de la élite Jama Coaque?",
+                options: ["Altura sobresaliente", "Cráneo aplanado frontalmente", "Piel muy clara", "Ojos de color diferente"],
+                correct: 1
+            },
+            {
+                question: "¿Qué tipo de economía practicaban los Jama Coaque?",
+                options: ["Exclusivamente agrícola", "Basada en la minería", "Diversificada (pesca, agricultura, comercio)", "Nómada cazadora"],
+                correct: 2
+            },
+            {
+                question: "¿Por qué es importante el estudio de la cultura Jama Coaque hoy en día?",
+                options: ["Por su riqueza en oro", "Por su contribución al patrimonio cultural ecuatoriano", "Por sus técnicas militares", "Por su influencia en la política moderna"],
+                correct: 1
+            }
+        ];
+
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let userAnswers = new Array(questions.length).fill(null);
+
+        function loadQuestion() {
+            const question = questions[currentQuestionIndex];
+            document.getElementById('question-text').textContent = question.question;
+            document.getElementById('current-question').textContent = currentQuestionIndex + 1;
+            document.getElementById('total-questions').textContent = questions.length;
+            document.getElementById('score').textContent = score;
+
+            const optionsContainer = document.getElementById('options-container');
+            optionsContainer.innerHTML = '';
+
+            question.options.forEach((option, index) => {
+                const button = document.createElement('button');
+                button.className = 'option-btn';
+                button.textContent = option;
+                button.onclick = () => selectOption(index);
+                
+                // Restore previous selection if exists
+                if (userAnswers[currentQuestionIndex] === index) {
+                    button.classList.add('selected');
+                }
+                
+                optionsContainer.appendChild(button);
+            });
+
+            // Update navigation buttons
+            document.getElementById('prev-btn').style.display = currentQuestionIndex === 0 ? 'none' : 'block';
+            document.getElementById('next-btn').style.display = currentQuestionIndex === questions.length - 1 ? 'none' : 'block';
+            document.getElementById('finish-btn').style.display = currentQuestionIndex === questions.length - 1 ? 'block' : 'none';
+        }
+
+        function selectOption(optionIndex) {
+            // Remove selected class from all options
+            const buttons = document.querySelectorAll('.option-btn');
+            buttons.forEach(btn => btn.classList.remove('selected'));
+            
+            // Add selected class to clicked option
+            buttons[optionIndex].classList.add('selected');
+            
+            // Store user answer
+            userAnswers[currentQuestionIndex] = optionIndex;
+        }
+
+        function nextQuestion() {
+            if (currentQuestionIndex < questions.length - 1) {
+                currentQuestionIndex++;
+                loadQuestion();
+            }
+        }
+
+        function prevQuestion() {
+            if (currentQuestionIndex > 0) {
+                currentQuestionIndex--;
+                loadQuestion();
+            }
+        }
+
+        function showResults() {
+            // Calculate final score
+            score = 0;
+            const buttons = document.querySelectorAll('.option-btn');
+            
+            questions.forEach((q, index) => {
+                if (userAnswers[index] !== null && userAnswers[index] === q.correct) {
+                    score++;
+                }
+            });
+
+            // Show colored feedback for current question
+            const currentButtons = document.querySelectorAll('.option-btn');
+            currentButtons.forEach((btn, index) => {
+                if (index === questions[currentQuestionIndex].correct) {
+                    btn.classList.add('correct');
+                } else if (userAnswers[currentQuestionIndex] === index) {
+                    btn.classList.add('incorrect');
+                }
+            });
+
+            // Show results modal after a brief delay
+            setTimeout(() => {
+                document.getElementById('final-score').textContent = `${score}/${questions.length}`;
+                
+                let message = '';
+                const percentage = (score / questions.length) * 100;
+                
+                if (percentage >= 80) {
+                    message = '¡Excelente! Eres un verdadero experto en la cultura Jama Coaque. Tu conocimiento demuestra un profundo interés por el patrimonio cultural ecuatoriano.';
+                } else if (percentage >= 60) {
+                    message = '¡Muy bien! Tienes buenos conocimientos sobre esta fascinante cultura ancestral. Sigue explorando para profundizar aún más.';
+                } else if (percentage >= 40) {
+                    message = 'Tienes conocimientos básicos sobre Jama Coaque. Te invitamos a revisar nuevamente la información para fortalecer tu aprendizaje.';
+                } else {
+                    message = 'Estás comenzando tu viaje de descubrimiento sobre la cultura Jama Coaque. ¡No te desanimes! Revisa la información y vuelve a intentarlo.';
+                }
+                
+                document.getElementById('result-message').textContent = message;
+                document.getElementById('result-modal').style.display = 'flex';
+            }, 1000);
+        }
+
+        function closeResult() {
+            document.getElementById('result-modal').style.display = 'none';
+        }
+
+        function scrollToQuiz() {
+            document.getElementById('quiz').scrollIntoView({behavior: 'smooth'});
+        }
+
+        // Initialize quiz
+        document.addEventListener('DOMContentLoaded', function() {
+            loadQuestion();
+            
+            // Close modals when clicking outside
+            document.querySelectorAll('.game-modal').forEach(modal => {
+                modal.addEventListener('click', function(e) {
+                    if (e.target === this) {
+                        this.style.display = 'none';
+                        if (this.id === 'catch-game-modal') stopCatchGame();
+                    }
+                });
+            });
+            
+            // Close question modal
+            document.getElementById('question-modal').addEventListener('click', function(e) {
+                if (e.target === this) {
+                    this.style.display = 'none';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
+
